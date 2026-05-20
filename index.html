@@ -48,23 +48,25 @@
     .card-wrapper {
       position: relative;
       border-radius: 20px;
-      padding: 3px;                        /* the border thickness */
+      border: 3px solid transparent;
       width: min(560px, 90vw);
       filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.12));
 
-      /* animated conic gradient — rainbow spans ~1/3, rest is transparent */
-      background: conic-gradient(
-        from var(--border-angle),
-        #ff0000 0deg,
-        #ff8800 20deg,
-        #ffff00 40deg,
-        #33ff00 60deg,
-        #00ffff 80deg,
-        #0066ff 100deg,
-        #8800ff 120deg,
-        transparent 120deg,
-        transparent 360deg
-      );
+      /* inner layer hides gradient behind the card; outer layer is the rainbow */
+      background:
+        rgba(255, 255, 255, 0.55) padding-box,
+        conic-gradient(
+          from var(--border-angle),
+          #ff0000 0deg,
+          #ff8800 20deg,
+          #ffff00 40deg,
+          #33ff00 60deg,
+          #00ffff 80deg,
+          #0066ff 100deg,
+          #8800ff 120deg,
+          transparent 120deg,
+          transparent 360deg
+        ) border-box;
 
       animation: spin 4s linear infinite;
     }
@@ -74,7 +76,6 @@
     }
 
     .card {
-      background: rgba(255, 255, 255, 0.55);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-radius: 17px;                 /* inner radius = outer - border */
